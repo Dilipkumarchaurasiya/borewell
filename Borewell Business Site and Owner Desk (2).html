@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Borewell Business Site and Owner Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f2;--sf:#fff;--ink:#12212b;--mut:#5b6b75;--ln:#cdd9d9;--wt:#17707f;--oc:#c98a1b;--bad:#b3392f;--ok:#2b7a4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a21;--sf:#15262f;--ink:#e6eef0;--mut:#9db0b8;--ln:#27404b;--wt:#4fb3c4;--oc:#e3ab45;--bad:#ef7a6e;--ok:#6cc58d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a21;--sf:#15262f;--ink:#e6eef0;--mut:#9db0b8;--ln:#27404b;--wt:#4fb3c4;--oc:#e3ab45;--bad:#ef7a6e;--ok:#6cc58d;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--ln);background:var(--sf);flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:8px 14px;border-radius:6px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--wt);outline-offset:2px}
+button.on,button.pri{background:var(--wt);color:#fff;border-color:var(--wt)}
+button.dng{color:var(--bad)}
+main{max-width:1000px;margin:0 auto;padding:18px}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:0 0 14px;font-weight:800;max-width:14em}
+h2{margin:28px 0 10px;font-size:1.3rem}
+.hero{display:grid;grid-template-columns:1fr 150px;gap:24px;align-items:stretch;padding:28px 0}
+.gauge{border-left:2px solid var(--ink);position:relative;min-height:240px;background:repeating-linear-gradient(to bottom,transparent 0 23px,var(--ln) 23px 24px)}
+.gauge i{position:absolute;left:0;top:0;width:36px;background:var(--wt);opacity:.85}
+.gauge b{position:absolute;left:44px;bottom:0;font-size:13px;color:var(--mut);max-width:100px}
+.gauge strong{display:block;font-size:26px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:14px}
+.card small{color:var(--mut);display:block}.card strong{font-size:1.3rem}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.tabs button{white-space:nowrap}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--ln);font-size:14px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;align-items:end;margin:8px 0}
+label{font-size:13px;color:var(--mut);display:grid;gap:3px}
+input,select,textarea{font:inherit;padding:8px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.bar{height:8px;background:var(--ln);border-radius:4px;overflow:hidden}.bar span{display:block;height:100%;background:var(--oc)}
+.muted{color:var(--mut)}.note{border-left:3px solid var(--oc);padding:8px 12px;background:var(--sf);margin:10px 0;font-size:14px}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:6px;display:none}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.gauge{min-height:120px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));font-size:13px;padding:6px 12px;opacity:.7;z-index:5}#fab:hover,#fab:focus-visible{opacity:1}.drop{border:2px dashed var(--ln);border-radius:8px;padding:18px;text-align:center;margin:8px 0}.gridf{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.listf{display:grid;gap:8px}.card small{margin:2px 0}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script></head><body>
+<header><span class="brand" id="brand"></span><nav><button id="b-site" onclick="go('site')" hidden>View website</button></nav></header>
+<main id="app"></main><div id="toast" role="status"></div><button id="fab" onclick="go('owner')">Owner login</button>
+<script type="application/json" id="pub">{"co":{"name":"Your Business Name","slogan":"Reliable borewell drilling. Dependable groundwater.","about":"Write a short introduction about the business here.","phone":"","loc":"","services":"Borewell drilling\nTube well drilling\nPump installation"},"img":"","items":[]}</script>
+<script>
+const K='borewell_v1';
+const blank=()=>({co:{name:'Your Business Name',slogan:'Reliable borewell drilling. Dependable groundwater.',about:'Write a short introduction about the business here.',phone:'',loc:'',services:'Borewell drilling\nTube well drilling\nPump installation'},p:[],d:[],w:[],a:[],pay:[],lp:[],x:[],fold:['Current tenders','Submitted bids','Company documents','Certificates','Financial','Contracts','Other']});
+let S=blank(),view='site',tab='over';
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(blank(),JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Could not save in this browser')}}
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),n=id=>parseFloat($(id).value)||0;
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const R=x=>'Rs. '+Math.round(x).toLocaleString('en-IN');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const today=()=>new Date().toISOString().slice(0,10);
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+const sum=a=>a.reduce((s,x)=>s+x,0);
+let P={},EDIT=null;try{P=JSON.parse($('pub').textContent)}catch(e){}
+P.co=Object.assign({name:'Your Business Name',slogan:'',about:'',phone:'',loc:'',services:''},P.co||{});P.items=P.items||[];P.img=P.img||'';
+function fin(p){const ft=sum(S.d.filter(x=>x.pid==p.id).map(x=>x.ft));
+ const rate=id=>(S.w.find(w=>w.id==id)||{rate:0}).rate;
+ const lab=sum(S.a.filter(x=>x.pid==p.id).map(x=>rate(x.wid)));
+ const oth=sum(S.x.filter(x=>x.pid==p.id).map(x=>x.amt));
+ const rec=sum(S.pay.filter(x=>x.pid==p.id).map(x=>x.amt));
+ const days=S.d.filter(x=>x.pid==p.id&&x.ft>0).length,avg=days?ft/days:0;
+ return{ft,lab,oth,cost:lab+oth,rec,recv:p.amount-rec,profit:p.amount-lab-oth,pct:p.target?Math.min(100,ft/p.target*100):0,avg,eta:avg&&p.target>ft?Math.ceil((p.target-ft)/avg):0}}
+function go(x){view=x;render()}
+function render(){$('brand').textContent=P.co.name;$('b-site').hidden=view=='site';$('fab').hidden=view!='site';$('fab').textContent='Edit site';$('app').innerHTML=view=='site'?site():owner()}
+let UNL=false;const lk=()=>{try{return JSON.parse(localStorage.getItem('bw_lock')||'null')}catch(e){return null}};
+async function hsh(s,salt){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+s.trim().toLowerCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function lock(){return lk()?`<h2>Who are you?</h2><form onsubmit='unlock(event)' style='max-width:360px'><label>Your answer<input id='la2' type='password' autocomplete='off' required></label><button class='pri'>Open Owner desk</button></form><p><button onclick='resetLock()'>Forgot the answer</button></p>`:`<h2>Set your owner answer</h2><p>The Owner desk will ask Who are you? each time you open it. Type the answer you want to use. It is stored scrambled in this browser only.</p><form onsubmit='setLock(event)' style='max-width:360px'><label>Your answer<input id='la2' type='password' autocomplete='off' required></label><label>Type it again<input id='la3' type='password' autocomplete='off' required></label><button class='pri'>Save answer</button></form><p><button onclick='UNL=true;render()'>Skip for now</button></p>`}
+async function setLock(e){e.preventDefault();const a=$('la2').value,b=$('la3').value;if(a.trim().length<3)return toast('Use at least 3 characters');if(a.trim().toLowerCase()!==b.trim().toLowerCase())return toast('The two answers do not match');try{const s=uid()+uid();localStorage.setItem('bw_lock',JSON.stringify({s,h:await hsh(a,s)}));UNL=true;toast('Answer saved');render()}catch(x){toast('Could not save the answer in this browser')}}
+async function unlock(e){e.preventDefault();const L=lk();try{if(await hsh($('la2').value,L.s)===L.h){UNL=true;render()}else toast('That is not the right answer')}catch(x){toast('Could not check the answer in this browser')}}
+function resetLock(){if(!confirm('Remove the answer and set a new one? This lock only protects against casual snooping.'))return;try{localStorage.removeItem('bw_lock')}catch(x){}UNL=false;render()}
+function login(){return `<h2>Owner login</h2><div class="card"><p>This area is only for the owner. The login is your Claude account. Open this page while you are signed in to Claude with the owner's email, and the Owner desk opens here.</p><p>To let your father edit too, the owner opens this page's Share menu in Claude and invites his email as an editor. Nobody else can change the site or see the records.</p><p class="muted">${EDIT===null?'Checking your sign-in...':'You are not signed in as an owner or editor on this page.'}</p></div>`}
+function site(){const c=P.co,ft=sum(P.items.map(i=>+i.depth||0)),sv=c.services.split('\n').filter(Boolean);
+ return `<section class="hero"><div><h1>${E(c.slogan)}</h1>${c.phone?`<a class="btn pri" style="text-decoration:none" href="tel:${E(c.phone)}">Call ${E(c.phone)}</a>`:''}</div>
+ <div class="gauge" role="img" aria-label="Total depth drilled"><i style="height:${Math.min(100,ft/10)}%"></i><b><strong>${Math.round(ft)} ft</strong>drilled in the projects shown below</b></div></section>
+ ${P.img?`<img src="${E(P.img)}" alt="" style="width:100%;max-height:380px;object-fit:cover;border-radius:8px">`:''}
+ <h2>What we do</h2><div class="grid">${sv.map(s=>`<div class="card">${E(s)}</div>`).join('')}</div>
+ <h2>About</h2><p style="max-width:60ch">${E(c.about)}</p>
+ ${P.items.length?`<h2>Our work</h2><div class="grid">${P.items.map(i=>`<div class="card">${i.img?`<img src="${E(i.img)}" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin-bottom:8px">`:''}<strong>${E(i.title)}</strong><small>${i.depth?E(i.depth)+' ft':''}${i.place?' | '+E(i.place):''}</small><p>${E(i.desc)}</p></div>`).join('')}</div>`:''}
+ <h2>Contact</h2><p>${E(c.phone)}${c.loc?' | '+E(c.loc):''}</p>`}
+function po(){return S.p.map(p=>`<option value="${p.id}">${E(p.name)}</option>`).join('')}
+function wo(){return S.w.map(w=>`<option value="${w.id}">${E(w.name)} (${w.role=='op'?'operator':'helper'})</option>`).join('')}
+function owner(){const T=[['over','Overview'],['proj','Projects'],['day','Daily depth'],['lab','Labor'],['mon','Money'],['docs','Documents'],['set','Edit website'],['bak','Backup']];
+ const tb=`<div class="tabs">${T.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>
+ <div class="note">Your records are saved only in this browser, so each person who opens this page sees their own records. Use Backup to keep a copy.</div>`;
+ return tb+({over,proj,day,lab,mon,docs,set,bak}[tab])()}
+function over(){const F=S.p.map(p=>[p,fin(p)]);const t=k=>sum(F.map(f=>f[1][k])),ct=sum(S.p.map(p=>p.amount));
+ const card=(l,x,c)=>`<div class="card"><small>${l}</small><strong class="${c||''}">${R(x)}</strong></div>`;
+ return `<h2>Business at a glance</h2><div class="grid">${card('Contract value',ct)}${card('Cash received',t('rec'))}${card('Still to receive',ct-t('rec'))}${card('Total costs',t('cost'))}${card('Profit or loss',ct-t('cost'),ct-t('cost')<0?'neg':'pos')}</div>
+ <p class="muted">Profit counts the full contract value. Cash received shows what is actually in hand.</p>
+ <h2>Projects</h2><div class="tbl">${S.p.length?`<table><tr><th>Project</th><th>Depth</th><th>Est. days left</th><th>Received</th><th>Costs</th><th>Profit</th></tr>${F.map(([p,f])=>`<tr><td>${E(p.name)}<br><small class="muted">${p.done?'Finished':'Active'}</small></td><td><div class="bar"><span style="width:${f.pct}%"></span></div>${f.ft}/${p.target} ft</td><td>${p.done?'-':f.eta?f.eta+' (estimate)':'-'}</td><td>${R(f.rec)}</td><td>${R(f.cost)}</td><td class="${f.profit<0?'neg':'pos'}">${R(f.profit)}</td></tr>`).join('')}</table>`:'<p class="muted">No projects yet. Add one in Projects.</p>'}</div>`}
+function proj(){return `<h2>Add project</h2><form onsubmit="addP(event)"><label>Name<input id="pn" required></label><label>Client<input id="pc"></label><label>Location<input id="pl"></label><label>Target depth (ft)<input id="pt" type="number" min="1" required></label><label>Contract amount (Rs.)<input id="pa" type="number" min="0" required></label><button class="pri">Add project</button></form>
+ <div class="tbl"><table>${S.p.map(p=>`<tr><td>${E(p.name)}<br><small class="muted">${E(p.client)} ${E(p.loc)}</small></td><td>${p.target} ft</td><td>${R(p.amount)}</td><td><button onclick="tg('${p.id}','done')">${p.done?'Reopen':'Mark finished'}</button> <button onclick="tg('${p.id}','pub')">${p.pub?'Hide from site':'Show on site'}</button> <button class="dng" onclick="del('p','${p.id}')">Delete</button></td></tr>`).join('')}</table></div>`}
+function addP(e){e.preventDefault();S.p.push({id:uid(),name:v('pn'),client:v('pc'),loc:v('pl'),target:n('pt'),amount:n('pa'),done:false,pub:false});save();toast('Project added');render()}
+function tg(id,k){const p=S.p.find(x=>x.id==id);p[k]=!p[k];save();render()}
+function del(k,id){if(!confirm('Delete this record? This cannot be undone.'))return;S[k]=S[k].filter(x=>x.id!=id);if(k=='p'){['d','a','pay','x'].forEach(m=>S[m]=S[m].filter(x=>x.pid!=id))}save();render()}
+function day(){return `<h2>Record today's drilling</h2>${S.p.length?`<form onsubmit="addD(event)"><label>Project<select id="dp">${po()}</select></label><label>Date<input id="dd" type="date" value="${today()}"></label><label>Feet drilled<input id="df" type="number" min="0" step="0.5" required></label><button class="pri">Save entry</button></form>`:'<p class="muted">Add a project first.</p>'}
+ <div class="tbl"><table><tr><th>Date</th><th>Project</th><th>Feet</th><th>Total / target</th><th></th></tr>${[...S.d].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30).map(x=>{const p=S.p.find(q=>q.id==x.pid)||{name:'?',target:0};return `<tr><td>${x.date}</td><td>${E(p.name)}</td><td>${x.ft}</td><td>${fin(p).ft} / ${p.target} ft</td><td><button class="dng" onclick="del('d','${x.id}')">Delete</button></td></tr>`}).join('')}</table></div>`}
+function addD(e){e.preventDefault();const pid=v('dp'),date=v('dd'),ft=n('df'),old=S.d.find(x=>x.pid==pid&&x.date==date);
+ if(old){if(!confirm('An entry for this project and date already exists ('+old.ft+' ft). Replace it?'))return;old.ft=ft}else S.d.push({id:uid(),pid,date,ft});
+ const p=S.p.find(x=>x.id==pid),tot=fin(p).ft;save();toast(tot>p.target?'Saved. Note: total is above the target depth':'Saved');render()}
+function lab(){const rows=S.w.map(w=>{const d=S.a.filter(x=>x.wid==w.id).length,e=d*w.rate,pd=sum(S.lp.filter(x=>x.wid==w.id).map(x=>x.amt));return `<tr><td>${E(w.name)}</td><td>${w.role=='op'?'Machine operator':'Helper'}</td><td>${R(w.rate)}/day</td><td>${d}</td><td>${R(e)}</td><td>${R(pd)}</td><td class="${e-pd>0?'neg':''}">${R(e-pd)}</td></tr>`}).join('');
+ return `<h2>Add worker</h2><form onsubmit="addW(event)"><label>Name<input id="wn" required></label><label>Role<select id="wr"><option value="op">Machine operator</option><option value="hp">Helper</option></select></label><label>Daily rate (Rs.)<input id="wd" type="number" min="0" required></label><button class="pri">Add worker</button></form>
+ ${S.w.length&&S.p.length?`<h2>Mark a day worked</h2><form onsubmit="addA(event)"><label>Worker<select id="aw">${wo()}</select></label><label>Project<select id="ap">${po()}</select></label><label>Date<input id="ad" type="date" value="${today()}"></label><button class="pri">Mark worked</button></form>
+ <h2>Record a wage payment</h2><form onsubmit="addLP(event)"><label>Worker<select id="lw">${wo()}</select></label><label>Amount<input id="la" type="number" min="1" required></label><label>Date<input id="ld" type="date" value="${today()}"></label><button class="pri">Save payment</button></form>`:''}
+ <h2>Worker summary</h2><div class="tbl"><table><tr><th>Name</th><th>Role</th><th>Rate</th><th>Days</th><th>Earned</th><th>Paid</th><th>Due</th></tr>${rows}</table></div>`}
+function addW(e){e.preventDefault();S.w.push({id:uid(),name:v('wn'),role:v('wr'),rate:n('wd')});save();render()}
+function addA(e){e.preventDefault();const o={wid:v('aw'),pid:v('ap'),date:v('ad')};if(S.a.some(x=>x.wid==o.wid&&x.date==o.date)){toast('This worker is already marked for that date');return}S.a.push({id:uid(),...o});save();toast('Marked');render()}
+function addLP(e){e.preventDefault();S.lp.push({id:uid(),wid:v('lw'),amt:n('la'),date:v('ld')});save();toast('Saved');render()}
+const CATS=['Fuel','Food and meals','Restaurant','Accommodation','Beverages','Machine maintenance','Machine repair','Transport','Equipment','Miscellaneous'];
+function mon(){if(!S.p.length)return '<p class="muted">Add a project first.</p>';
+ return `<h2>Payment received from client</h2><form onsubmit="addPay(event)"><label>Project<select id="yp">${po()}</select></label><label>Amount<input id="ya" type="number" min="1" required></label><label>Date<input id="yd" type="date" value="${today()}"></label><button class="pri">Save payment</button></form>
+ <h2>Add expense</h2><form onsubmit="addX(event)"><label>Project<select id="xp">${po()}</select></label><label>Category<select id="xc">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label><label>Amount<input id="xa" type="number" min="1" required></label><label>Note<input id="xn"></label><label>Date<input id="xd" type="date" value="${today()}"></label><button class="pri">Save expense</button></form>
+ <div class="tbl"><table><tr><th>Date</th><th>Type</th><th>Project</th><th>Amount</th><th></th></tr>${[...S.pay.map(x=>({...x,t:'Received',k:'pay'})),...S.x.map(x=>({...x,t:x.cat+(x.note?': '+x.note:''),k:'x'}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,40).map(x=>`<tr><td>${x.date}</td><td>${E(x.t)}</td><td>${E((S.p.find(p=>p.id==x.pid)||{}).name)}</td><td>${R(x.amt)}</td><td><button class="dng" onclick="del('${x.k}','${x.id}')">Delete</button></td></tr>`).join('')}</table></div>`}
+function addPay(e){e.preventDefault();S.pay.push({id:uid(),pid:v('yp'),amt:n('ya'),date:v('yd')});save();toast('Saved');render()}
+function addX(e){e.preventDefault();S.x.push({id:uid(),pid:v('xp'),cat:v('xc'),amt:n('xa'),note:v('xn'),date:v('xd')});save();toast('Saved');render()}
+function set(){const f=(l,k)=>`<label>${l}<input value="${E(P.co[k])}" oninput="P.co.${k}=this.value"></label>`;
+return `<h2>Edit public website</h2><div class="note">Change the text and photos, then press Publish changes at the bottom. Visitors see the new version after that. Publishing works only for people who have edit access in the Claude Share menu.</div>
+<form style="grid-template-columns:1fr" onsubmit="return false">${f('Business name','name')}${f('Main headline','slogan')}${f('Phone number','phone')}${f('Location','loc')}
+<label>About the business<textarea rows="4" oninput="P.co.about=this.value">${E(P.co.about)}</textarea></label>
+<label>Services (one per line)<textarea rows="5" oninput="P.co.services=this.value">${E(P.co.services)}</textarea></label>
+<label>Main photo<input type="file" accept="image/*" onchange="upImg(this.files[0],u=>{P.img=u;render()})"></label>${P.img?`<div><img src="${E(P.img)}" alt="" style="max-width:240px;border-radius:6px"> <button type="button" onclick="P.img='';render()">Remove photo</button></div>`:''}</form>
+<h2>Projects shown on the website</h2><p class="muted">Add only real, finished projects.</p>
+${P.items.map((it,i)=>`<div class="card" style="margin:8px 0"><form onsubmit="return false"><label>Project name<input value="${E(it.title)}" oninput="P.items[${i}].title=this.value"></label><label>Place<input value="${E(it.place)}" oninput="P.items[${i}].place=this.value"></label><label>Depth (ft)<input type="number" min="0" value="${E(it.depth)}" oninput="P.items[${i}].depth=this.value"></label><label>Short description<input value="${E(it.desc)}" oninput="P.items[${i}].desc=this.value"></label><label>Photo<input type="file" accept="image/*" onchange="upImg(this.files[0],u=>{P.items[${i}].img=u;render()})"></label></form>${it.img?`<img src="${E(it.img)}" alt="" style="max-width:160px;border-radius:6px">`:''}<div><button onclick="mvItem(${i},-1)">Move up</button> <button onclick="mvItem(${i},1)">Move down</button> <button class="dng" onclick="delItem(${i})">Remove</button></div></div>`).join('')}
+<p><button onclick="addItem()">Add a project</button> <button class="pri" onclick="pubSite()">Publish changes</button></p>`}
+function addItem(){P.items.push({title:'',place:'',depth:'',desc:'',img:''});render()}
+function delItem(i){if(confirm('Remove this project from the website?')){P.items.splice(i,1);render()}}
+function mvItem(i,d){const j=i+d;if(j<0||j>=P.items.length)return;[P.items[i],P.items[j]]=[P.items[j],P.items[i]];render()}
+async function upImg(f,cb){if(!f)return;if(!f.type.startsWith('image/')||f.size>5*1048576)return toast('Choose an image under 5 MB');try{const a=window.claude&&await claude.use('assets');if(!a)return toast('Photo upload is only for the owner and editors');const r=await a.upload(f);cb(r.url)}catch(e){toast('Photo upload failed. Try a smaller image.')}}
+async function pubSite(){try{const a=window.claude&&await claude.use('artifact');if(!a)return toast('Publishing is only for the owner and editors');
+ const d=document.documentElement.cloneNode(true);d.querySelector('#app').innerHTML='';const t=d.querySelector('#toast');t.textContent='';t.style.display='none';
+ d.querySelector('#pub').textContent=JSON.stringify(P).replace(/</g,'\\u003c');
+ toast('Publishing...');await a.publish('<!DOCTYPE html>\n'+d.outerHTML)}catch(e){toast(e&&e.code=='not_writer'?'Only the owner or an editor can publish':e&&e.code=='conflict'?'The page changed elsewhere. Reload and try again.':'Publish failed. Try again.')}}
+function bak(){return `<h2>Backup</h2><p class="muted">Copy this text and keep it somewhere safe. To restore, paste it in the second box.</p><textarea rows="5" readonly onclick="this.select()">${E(JSON.stringify(S))}</textarea><h2>Restore</h2><textarea id="rs" rows="4"></textarea><p><button onclick="restore()">Restore from backup</button></p>`}
+function restore(){try{const o=JSON.parse($('rs').value);if(!o.co||!Array.isArray(o.p))throw 0;if(!confirm('This replaces all current data. Continue?'))return;S=Object.assign(blank(),o);save();toast('Restored');render()}catch(e){toast('That text is not a valid backup')}}
+const V={ready:false,files:[],folder:'__all',q:'',sort:'added',mode:'list',sel:new Set(),pv:''};
+const kb=b=>b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB';
+const ext=nm=>(nm.split('.').pop()||'').toLowerCase();
+const isPdf=f=>ext(f.name)=='pdf',isImg=f=>['jpg','jpeg','png'].includes(ext(f.name)),gf=id=>V.files.find(f=>f.id==id);
+function idb(){return new Promise((ok,no)=>{const r=indexedDB.open('vault1',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function itx(mode,fn){const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('f',mode),r=fn(t.objectStore('f'));t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error)})}
+async function vload(){try{V.files=(await itx('readonly',s=>s.getAll()))||[]}catch(e){V.err=1}V.ready=true;render()}
+async function vput(f){try{await itx('readwrite',s=>s.put(f));return true}catch(e){toast('Could not store the file. Browser storage may be full.');return false}}
+async function addFiles(l){let c=0;for(const b of l){if(b.size>50*1048576){toast(b.name+' is over 50 MB');continue}const f={id:uid(),name:b.name,size:b.size,folder:V.folder=='__all'?'Other':V.folder,tags:'',desc:'',added:Date.now(),blob:b};if(await vput(f)){V.files.push(f);c++}}toast(c+' file(s) uploaded');render()}
+function nf(){const n=(prompt('Folder name')||'').trim();if(!n||S.fold.includes(n))return;S.fold.push(n);save();V.folder=n;render()}
+async function rf(){const o=V.folder;if(o=='__all'||o=='Other')return toast('Pick a folder to rename');const n=(prompt('New name',o)||'').trim();if(!n||S.fold.includes(n))return;S.fold=S.fold.map(x=>x==o?n:x);for(const f of V.files.filter(f=>f.folder==o)){f.folder=n;await vput(f)}V.folder=n;save();render()}
+async function df(){const o=V.folder;if(o=='__all'||o=='Other')return toast('Pick a folder to delete');if(!confirm('Delete folder "'+o+'"? Its files move to Other.'))return;for(const f of V.files.filter(f=>f.folder==o)){f.folder='Other';await vput(f)}S.fold=S.fold.filter(x=>x!=o);V.folder='__all';save();render()}
+async function rn(id){const f=gf(id),n=(prompt('New file name',f.name)||'').trim();if(!n)return;f.name=n;await vput(f);render()}
+async function tgs(id){const f=gf(id),t=prompt('Tags, separated by commas (for example a project or tender name)',f.tags);if(t===null)return;const d=prompt('Short description',f.desc);f.tags=t.trim();if(d!==null)f.desc=d.trim();await vput(f);render()}
+async function mv(id,fo){const f=gf(id);f.folder=fo;await vput(f);render()}
+async function rm(id){if(!confirm('Delete this file permanently?'))return;try{await itx('readwrite',s=>s.delete(id))}catch(e){toast('Could not delete');return}V.files=V.files.filter(f=>f.id!=id);V.sel.delete(id);render()}
+function sl(id){V.sel.has(id)?V.sel.delete(id):V.sel.add(id);render()}
+async function dl(id){const f=gf(id);try{const d=window.claude&&await claude.use('downloads');if(!d)return toast('Downloads are not available in this view');await d.save({filename:f.name,data:f.blob})}catch(e){toast(e&&e.code=='declined'?'Download cancelled':e&&e.code=='rejected_extension'?'This file type cannot be downloaded from this page':'Download failed')}}
+async function pv(id){const f=gf(id),u=URL.createObjectURL(f.blob),x=ext(f.name);let h='';if(['jpg','jpeg','png','gif','webp'].includes(x))h=`<img src="${u}" alt="" style="max-width:100%">`;else if(x=='pdf')h=`<iframe src="${u}" style="width:100%;height:70vh;border:1px solid var(--ln)" title="PDF preview"></iframe>`;else if(x=='txt')h='<pre style="white-space:pre-wrap">'+E((await f.blob.text()).slice(0,5000))+'</pre>';else return toast('Preview is not available for this file type');V.pv=`<div class="card"><button onclick="V.pv='';render()">Close preview</button><p>${E(f.name)}</p>${h}</div>`;render()}
+function vlist(){const a=V.files.filter(f=>(V.folder=='__all'||f.folder==V.folder)&&(!V.q||(f.name+' '+f.tags+' '+f.desc).toLowerCase().includes(V.q.toLowerCase())));
+ a.sort({added:(x,y)=>y.added-x.added,name:(x,y)=>x.name.localeCompare(y.name),type:(x,y)=>ext(x.name).localeCompare(ext(y.name)),size:(x,y)=>y.size-x.size}[V.sort]);
+ if(!a.length)return '<p class="muted">No documents here yet. Upload files above.</p>';
+ return `<div class="${V.mode=='grid'?'gridf':'listf'}">${a.map(f=>`<div class="card"><label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" style="width:auto" ${V.sel.has(f.id)?'checked':''} onchange="sl('${f.id}')"><b>${E(f.name)}</b></label><small>${ext(f.name).toUpperCase()} | ${kb(f.size)} | ${new Date(f.added).toLocaleDateString()}${f.tags?' | '+E(f.tags):''}</small>${f.desc?`<small>${E(f.desc)}</small>`:''}<div style="display:flex;gap:4px;flex-wrap:wrap;margin:6px 0"><button onclick="pv('${f.id}')">Preview</button><button onclick="dl('${f.id}')">Download</button><button onclick="rn('${f.id}')">Rename</button><button onclick="tgs('${f.id}')">Tags</button><button class="dng" onclick="rm('${f.id}')">Delete</button></div><select aria-label="Move to folder" onchange="mv('${f.id}',this.value)">${S.fold.map(o=>`<option ${o==f.folder?'selected':''}>${E(o)}</option>`).join('')}</select></div>`).join('')}</div>`}
+function docs(){if(!V.ready){vload();return '<p class="muted">Loading documents...</p>'}
+ if(V.err)return '<p class="neg">Document storage is not available in this browser.</p>';
+ return `<h2>Documents</h2><div class="note">Files stay in this browser on this device, and the Backup tab does not include them. Keep copies of important files elsewhere.</div>
+ <div class="drop" ondragover="event.preventDefault()" ondrop="event.preventDefault();addFiles(event.dataTransfer.files)">Drop files here or <label class="btn" style="display:inline-block">Choose files<input type="file" multiple hidden onchange="addFiles(this.files);this.value=''"></label></div>
+ <form onsubmit="return false"><label>Folder<select onchange="V.folder=this.value;render()"><option value="__all" ${V.folder=='__all'?'selected':''}>View all documents</option>${S.fold.map(o=>`<option ${o==V.folder?'selected':''}>${E(o)}</option>`).join('')}</select></label><label>Search<input value="${E(V.q)}" oninput="V.q=this.value;$('vl').innerHTML=vlist()" placeholder="Name, tag or project"></label><label>Sort<select onchange="V.sort=this.value;render()">${[['added','Newest'],['name','Name'],['type','Type'],['size','Size']].map(o=>`<option value="${o[0]}" ${V.sort==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label><button type="button" onclick="V.mode=V.mode=='list'?'grid':'list';render()">${V.mode=='list'?'Grid view':'List view'}</button></form>
+ <p><button onclick="nf()">New folder</button> <button onclick="rf()">Rename folder</button> <button class="dng" onclick="df()">Delete folder</button></p>${V.pv}
+ <h2>PDF tools <small class="muted">(${V.sel.size} selected)</small></h2><p><button onclick="tool('merge')">Merge PDFs</button> <button onclick="tool('img')">Images to PDF</button> <button onclick="tool('pages')">Extract, reorder or delete pages</button> <button onclick="tool('split')">Split into pages</button> <button onclick="tool('rot')">Rotate pages</button></p>
+ <p class="muted">Tick files below, pick a tool. Results are saved as new files and your originals stay untouched.</p><div id="vl">${vlist()}</div>`}
+function parseSpec(s,n){const o=[];for(const p of s.split(',')){const m=p.trim().match(/^(\d+)(?:-(\d+))?$/);if(!m)return null;const a=+m[1],b=m[2]?+m[2]:a;if(a<1||b>n||a>b)return null;for(let i=a;i<=b;i++)o.push(i-1)}return o.length?o:null}
+async function keep(bytes,name,ask){if(ask){name=prompt('Name for the new file',name);if(!name)return false}if(!/\.pdf$/i.test(name))name+='.pdf';const b=new Blob([bytes],{type:'application/pdf'}),f={id:uid(),name,size:b.size,folder:V.folder=='__all'?'Other':V.folder,tags:'',desc:'',added:Date.now(),blob:b};if(await vput(f)){V.files.push(f);toast('Saved '+name+' ('+kb(b.size)+')');return true}return false}
+async function tool(k){const sel=[...V.sel].map(gf).filter(Boolean);if(!sel.length)return toast('Tick one or more files first');if(!window.PDFLib)return toast('The PDF library did not load. Check the internet connection.');
+ const{PDFDocument,degrees}=PDFLib;try{
+ if(k=='merge'){const l=sel.filter(isPdf);if(l.length<2)return toast('Tick at least two PDF files');const m=await PDFDocument.create();for(const f of l){const s=await PDFDocument.load(await f.blob.arrayBuffer());(await m.copyPages(s,s.getPageIndices())).forEach(p=>m.addPage(p))}await keep(await m.save(),'merged.pdf',1)}
+ else if(k=='img'){const l=sel.filter(isImg);if(!l.length)return toast('Tick JPG or PNG images');const m=await PDFDocument.create();for(const f of l){const b=await f.blob.arrayBuffer(),im=ext(f.name)=='png'?await m.embedPng(b):await m.embedJpg(b);m.addPage([im.width,im.height]).drawImage(im,{x:0,y:0,width:im.width,height:im.height})}await keep(await m.save(),'images.pdf',1)}
+ else{const l=sel.filter(isPdf);if(l.length!=1)return toast('Tick exactly one PDF for this tool');const f=l[0],s=await PDFDocument.load(await f.blob.arrayBuffer()),n=s.getPageCount(),base=f.name.replace(/\.pdf$/i,'');
+  if(k=='pages'){const t=prompt(`This PDF has ${n} pages. Type the pages to keep, in the order you want, like 3,1,2 or 1-4,7. Pages you leave out are removed.`,'1-'+n);if(!t)return;const ix=parseSpec(t,n);if(!ix)return toast('That page list is not valid');const m=await PDFDocument.create();(await m.copyPages(s,ix)).forEach(p=>m.addPage(p));await keep(await m.save(),base+'-pages.pdf',1)}
+  else if(k=='rot'){const a=parseInt(prompt('Rotate all pages by how many degrees? Type 90, 180 or 270.','90'));if(![90,180,270].includes(a))return;s.getPages().forEach(p=>p.setRotation(degrees((p.getRotation().angle+a)%360)));await keep(await s.save(),base+'-rotated.pdf',1)}
+  else if(k=='split'){if(n<2)return toast('This PDF has only one page');if(n>50)return toast('Split supports up to 50 pages');for(let i=0;i<n;i++){const m=await PDFDocument.create();m.addPage((await m.copyPages(s,[i]))[0]);await keep(await m.save(),base+'-page'+(i+1)+'.pdf',0)}}}
+ render()}catch(e){toast('This file could not be processed. It may be damaged or password protected.')}}
+render();
+(async()=>{try{const u=window.claude&&await claude.use('user');EDIT=u?await u.canEdit():false}catch(e){EDIT=false}render()})();
+</script></body></html>
